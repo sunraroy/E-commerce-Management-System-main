@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Products · Commerce Desk{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><span class="eyebrow">Find your next favorite</span><h1>Shop products</h1><p>Browse what's available in the store.</p></div>
+</div>
+<form class="filter-bar" method="get">
+  <label class="search-field"><span class="sr-only">Search products</span><input type="search" name="q" value="{{ query }}" placeholder="Search products or SKU"></label>
+  <label><span class="sr-only">Category</span><select name="category" class="form-control"><option value="">All categories</option>{% for category in categories %}<option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>{{ category }}</option>{% endfor %}</select></label>
+  <button class="button button-primary" type="submit">Search</button>
+  {% if query or selected_category %}<a class="button button-quiet" href="{% url 'product_list' %}">Clear</a>{% endif %}
+</form>
+<div class="product-grid">
+  {% for product in products %}
+    {% include "store/_product_card.html" %}
+  {% empty %}
+    <div class="empty-state"><h3>No matching products</h3><p>Try a different search or category.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

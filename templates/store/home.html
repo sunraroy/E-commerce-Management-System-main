@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Shop · Commerce Desk{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow eyebrow-light">A simpler way to shop</span>
+    <h1>Good finds.<br>Handled with care.</h1>
+    <p>Browse the collection, place a simulated demo order, and track it from your account session.</p>
+    <a class="button button-white" href="{% url 'product_list' %}">Explore products <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    <div class="hero-box"><span>CD</span></div>
+    <div class="hero-chip">Thoughtful picks<br><strong>Every day</strong></div>
+  </div>
+</section>
+<section class="section-block">
+  <div class="section-heading">
+    <div><span class="eyebrow">The collection</span><h2>Popular right now</h2></div>
+    <a class="text-link" href="{% url 'product_list' %}">View all products →</a>
+  </div>
+  <div class="product-grid">
+    {% for product in products %}
+      {% include "store/_product_card.html" %}
+    {% empty %}
+      <div class="empty-state"><h3>Products are on their way</h3><p>Check back soon for the latest collection.</p></div>
+    {% endfor %}
+  </div>
+</section>
+<section class="trust-strip">
+  <div><span class="trust-icon">✓</span><strong>Thoughtful service</strong><span>Clear updates from checkout to delivery</span></div>
+  <div><span class="trust-icon">↗</span><strong>Simple tracking</strong><span>Follow order progress in one place</span></div>
+  <div><span class="trust-icon">◎</span><strong>Demo checkout</strong><span>No real payment details are collected</span></div>
+</section>
+{% endblock %}

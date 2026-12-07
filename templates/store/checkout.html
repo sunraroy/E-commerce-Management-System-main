@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Checkout · Commerce Desk{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Almost there</span><h1>Checkout</h1><p>This is a demo checkout. No real payment information is requested or stored.</p></div></div>
+<form method="post" class="checkout-layout">
+  {% csrf_token %}
+  <section class="panel">
+    <h2>Customer details</h2>
+    {% if form.customer %}<div class="form-field">{{ form.customer.label_tag }}{{ form.customer }}{{ form.customer.errors }}<small>Choose an existing customer if you are signed in as staff, or register below.</small></div>{% endif %}
+    <div class="form-grid">
+      {% for field in form %}
+        {% if field.name != "customer" and field.name != "shipping_address" and field.name != "payment_method" %}
+          <div class="form-field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <h2 class="form-section-title">Shipping</h2>
+    <div class="form-field">{{ form.shipping_address.label_tag }}{{ form.shipping_address }}{{ form.shipping_address.errors }}</div>
+    <h2 class="form-section-title">Payment simulation</h2>
+    <div class="form-field">{{ form.payment_method.label_tag }}{{ form.payment_method }}{{ form.payment_method.errors }}<small>Demo Payment is marked as a simulated success. Cash on Delivery remains pending.</small></div>
+  </section>
+  <aside class="summary-card checkout-summary">
+    <h2>Order summary</h2>
+    {% for item in items %}<div class="summary-row"><span>{{ item.quantity }} × {{ item.product.product_name }}</span><strong>₹{{ item.subtotal|floatformat:2 }}</strong></div>{% endfor %}
+    <div class="summary-row summary-total"><span>Total</span><strong>₹{{ total|floatformat:2 }}</strong></div>
+    <button class="button button-primary button-block" type="submit">Confirm demo order</button>
+    <p class="fine-print">By confirming, you place a simulated order. No card details are collected.</p>
+  </aside>
+</form>
+{% endblock %}

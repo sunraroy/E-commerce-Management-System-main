@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Order confirmed · Commerce Desk{% endblock %}
+{% block content %}
+<section class="confirmation-card">
+  <div class="confirmation-check">✓</div><span class="eyebrow">Order confirmed</span>
+  <h1>Thank you, {{ order.customer.customer_name }}.</h1>
+  <p>Your order <strong>#{{ order.order_id }}</strong> has been placed. We’ll keep this page and your order history up to date.</p>
+  <div class="confirmation-meta"><div><span>Order date</span><strong>{{ order.order_date|date:"M j, Y · g:i A" }}</strong></div><div><span>Total</span><strong>₹{{ order.total_amount|floatformat:2 }}</strong></div><div><span>Payment status</span><strong>{{ order.payment_status }}{% if order.payment_status == "Paid" %} · simulated{% endif %}</strong></div></div>
+  <div class="confirmation-items">{% for item in order.items.all %}<div><span>{{ item.quantity }} × {{ item.product.product_name }}</span><strong>₹{{ item.subtotal|floatformat:2 }}</strong></div>{% endfor %}</div>
+  <div class="button-row centered-row"><a class="button button-primary" href="{% url 'track_order' order.order_id %}">Track this order</a><a class="button button-outline" href="{% url 'product_list' %}">Continue shopping</a></div>
+</section>
+{% endblock %}

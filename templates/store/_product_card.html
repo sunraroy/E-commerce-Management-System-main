@@ -1,0 +1,22 @@
+{% load static %}
+<article class="product-card">
+  <a class="product-image-link" href="{% url 'product_detail' product.product_id %}">
+    {% if product.primary_image %}
+      <img class="product-image" src="{{ product.primary_image.image.url }}" alt="{{ product.product_name }}">
+    {% else %}
+      <img class="product-image" src="{% static 'images/product-placeholder.svg' %}" alt="">
+    {% endif %}
+  </a>
+  <div class="product-card-body">
+    <span class="eyebrow">{{ product.category|default:"Featured" }}</span>
+    <h3><a href="{% url 'product_detail' product.product_id %}">{{ product.product_name }}</a></h3>
+    <div class="product-card-bottom">
+      <strong class="price">₹{{ product.price|floatformat:2 }}</strong>
+      {% if product.stock_quantity > 0 %}
+        <span class="stock-label">In stock</span>
+      {% else %}
+        <span class="stock-label stock-out">Out of stock</span>
+      {% endif %}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Invoice #{{ order.order_id }} · Commerce Desk{% endblock %}
+{% block content %}
+<div class="invoice-toolbar"><a class="button button-outline" href="{% url 'order_detail' order.order_id %}">← Back to order</a><button class="button button-primary" type="button" onclick="window.print()">Print invoice</button></div>
+<article class="invoice panel"><div class="invoice-header"><div><a class="brand" href="{% url 'home' %}"><span class="brand-mark">C</span> Commerce<span class="brand-light">Desk</span></a><p class="muted">Order invoice</p></div><div class="invoice-number"><span>INVOICE</span><strong>#{{ order.order_id }}</strong><small>{{ order.order_date|date:"F j, Y" }}</small></div></div>
+<div class="invoice-parties"><div><span class="eyebrow">Bill to</span><strong>{{ order.customer.customer_name }}</strong><span>{{ order.customer.email }}</span><span>{{ order.customer.phone|default:"" }}</span></div><div><span class="eyebrow">Ship to</span><strong>{{ order.customer.customer_name }}</strong><span>{{ order.shipping_address }}</span></div></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Description</th><th>Unit price</th><th>Qty</th><th>Amount</th></tr></thead><tbody>{% for item in order.items.all %}<tr><td>{{ item.product.product_name }}<span class="table-secondary">{{ item.product.sku }}</span></td><td>₹{{ item.unit_price|floatformat:2 }}</td><td>{{ item.quantity }}</td><td>₹{{ item.subtotal|floatformat:2 }}</td></tr>{% endfor %}</tbody></table></div>
+<div class="invoice-total"><div><span>Payment status</span><strong>{{ order.payment_status }}{% if order.payment_status == "Paid" %} (simulated){% endif %}</strong></div><div><span>Total</span><strong>₹{{ order.total_amount|floatformat:2 }}</strong></div></div><p class="fine-print">This invoice is for a simulated order. It is not a request for real payment.</p></article>
+{% endblock %}

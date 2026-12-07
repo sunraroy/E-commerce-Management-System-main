@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ product.product_name }} · Commerce Desk{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'product_list' %}">Products</a><span>/</span><span>{{ product.product_name }}</span></div>
+<section class="detail-layout">
+  <div class="detail-image-wrap">
+    {% if product.primary_image %}<img class="detail-image" src="{{ product.primary_image.image.url }}" alt="{{ product.product_name }}">
+    {% else %}<img class="detail-image" src="{% static 'images/product-placeholder.svg' %}" alt="">{% endif %}
+  </div>
+  <div class="detail-copy">
+    <span class="eyebrow">{{ product.category|default:"Collection" }}</span>
+    <h1>{{ product.product_name }}</h1>
+    <div class="detail-price">₹{{ product.price|floatformat:2 }}</div>
+    <p class="muted">SKU {{ product.sku }}</p>
+    <div class="detail-description">{{ product.description|default:"A considered addition to your everyday essentials."|linebreaks }}</div>
+    {% if product.stock_quantity > 0 %}
+      <p class="stock-label">In stock · {{ product.stock_quantity }} available</p>
+      <form class="add-cart-form" method="post" action="{% url 'cart_add' product.product_id %}">
+        {% csrf_token %}
+        <label for="quantity">Quantity</label><input id="quantity" class="form-control quantity-input" type="number" name="quantity" min="1" max="{{ product.stock_quantity }}" value="1" required>
+        <button class="button button-primary" type="submit">Add to cart</button>
+      </form>
+    {% else %}<p class="notice notice-warning">Currently out of stock.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

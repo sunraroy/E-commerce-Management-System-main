@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Track order #{{ order.order_id }} · Commerce Desk{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Order #{{ order.order_id }}</span><h1>Track your order</h1><p>Placed {{ order.order_date|date:"F j, Y" }} · Current status <span class="status-pill status-{{ order.order_status|lower }}">{{ order.order_status }}</span></p></div><a class="button button-outline" href="{% url 'my_orders' %}">Order history</a></div>
+<div class="tracking-layout">
+  <section class="panel">
+    <h2>Order progress</h2>
+    {% if order.order_status == "Cancelled" %}<div class="notice notice-error">This order was cancelled. Payment status: {{ order.payment_status }}.</div>{% else %}
+    <ol class="timeline">
+      {% for status, label in timeline %}<li class="{% if status == order.order_status %}is-current{% endif %}{% if status == 'Pending' or status == 'Processing' and order.order_status != 'Pending' or status == 'Shipped' and order.order_status == 'Delivered' or status == 'Delivered' and order.order_status == 'Delivered' %} is-complete{% endif %}"><span class="timeline-dot"></span><strong>{{ label }}</strong><small>{% if status == order.order_status %}Current status{% elif status == "Pending" %}Order received{% else %}Updates appear as your order progresses{% endif %}</small></li>{% endfor %}
+    </ol>{% endif %}
+    <h2 class="form-section-title">Items</h2>
+    <div class="confirmation-items">{% for item in order.items.all %}<div><span>{{ item.quantity }} × {{ item.product.product_name }}</span><strong>₹{{ item.subtotal|floatformat:2 }}</strong></div>{% endfor %}</div>
+  </section>
+  <aside class="panel">
+    <h2>Delivery details</h2><p><strong>{{ order.customer.customer_name }}</strong></p><p>{{ order.shipping_address|linebreaksbr }}</p>
+    <div class="summary-row"><span>Order date</span><strong>{{ order.order_date|date:"M j, Y" }}</strong></div>
+    <div class="summary-row"><span>Payment</span><strong>{{ order.payment_status }}{% if order.payment_status == "Paid" %} (simulated){% endif %}</strong></div>
+    <div class="summary-row summary-total"><span>Total</span><strong>₹{{ order.total_amount|floatformat:2 }}</strong></div>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Commerce Desk{% endblock %}
+{% block content %}
+<div class="narrow-page"><div class="breadcrumb"><a href="{% url 'customer_list' %}">Customers</a><span>/</span><span>{{ title }}</span></div><div class="page-heading"><div><span class="eyebrow">Customer records</span><h1>{{ title }}</h1></div></div>
+<form method="post" class="panel form-panel">{% csrf_token %}{% for field in form %}<div class="form-field">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</div>{% endfor %}<div class="button-row"><button class="button button-primary" type="submit">Save customer</button><a class="button button-quiet" href="{% url 'customer_list' %}">Cancel</a></div></form></div>
+{% endblock %}

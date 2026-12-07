@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Staff sign in · Commerce Desk{% endblock %}
+{% block content %}
+<div class="login-wrap"><div class="login-card panel"><span class="eyebrow">Team access</span><h1>Welcome back</h1><p>Sign in with a staff account to manage your store.</p>
+{% if form.errors %}<div class="notice notice-error">Your username or password was not recognized, or the account lacks access.</div>{% endif %}
+<form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}"><div class="form-field"><label for="id_username">Username</label><input class="form-control" id="id_username" name="username" autocomplete="username" required autofocus></div><div class="form-field"><label for="id_password">Password</label><input class="form-control" id="id_password" name="password" type="password" autocomplete="current-password" required></div><button class="button button-primary button-block" type="submit">Sign in</button></form>
+<p class="fine-print">Admin access requires a staff account created with <code>python manage.py createsuperuser</code>.</p></div></div>
+{% endblock %}

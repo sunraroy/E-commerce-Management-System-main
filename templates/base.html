@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Commerce Desk e-commerce management">
+  <title>{% block title %}Commerce Desk{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/app.js' %}" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark">C</span> Commerce<span class="brand-light">Desk</span></a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="{% url 'product_list' %}">Shop</a>
+      <a href="{% url 'my_orders' %}">My orders</a>
+      <a href="{% url 'cart_detail' %}" class="cart-link">Cart <span class="cart-count">{{ cart_item_count }}</span></a>
+      {% if user.is_staff %}
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <form class="nav-logout" method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form>
+      {% else %}
+        <a href="{% url 'login' %}">Staff sign in</a>
+      {% endif %}
+    </nav>
+  </header>
+  {% if messages %}
+    <div class="message-stack" aria-live="polite">
+      {% for message in messages %}
+        <div class="notice notice-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  <main class="page-shell">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Commerce Desk</span>
+      <span>Secure order management · Demo payments only</span>
+    </div>
+  </footer>
+</body>
+</html>

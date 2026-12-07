@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Your cart · Commerce Desk{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Your selection</span><h1>Shopping cart</h1><p>Review quantities and availability before checkout.</p></div></div>
+{% if items %}
+  <div class="cart-layout">
+    <div class="table-wrap">
+      <table class="data-table cart-table">
+        <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td><a class="table-primary" href="{% url 'product_detail' item.product.product_id %}">{{ item.product.product_name }}</a><span class="table-secondary">SKU {{ item.product.sku }}</span></td>
+            <td>₹{{ item.product.price|floatformat:2 }}</td>
+            <td><form class="inline-form" method="post" action="{% url 'cart_update' %}">{% csrf_token %}<input type="hidden" name="product_id" value="{{ item.product.product_id }}"><input class="form-control quantity-input" type="number" name="quantity" min="1" max="{{ item.product.stock_quantity }}" value="{{ item.quantity }}" aria-label="Quantity for {{ item.product.product_name }}"><button class="button button-small button-outline" name="action" value="update">Update</button></form></td>
+            <td class="table-primary">₹{{ item.subtotal|floatformat:2 }}</td>
+            <td><form method="post" action="{% url 'cart_update' %}">{% csrf_token %}<input type="hidden" name="product_id" value="{{ item.product.product_id }}"><button class="button button-link-danger" name="action" value="remove">Remove</button></form></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <aside class="summary-card">
+      <h2>Order summary</h2><div class="summary-row"><span>Subtotal</span><strong>₹{{ total|floatformat:2 }}</strong></div>
+      <div class="summary-row"><span>Shipping</span><span>Calculated at checkout</span></div>
+      <div class="summary-row summary-total"><span>Total</span><strong>₹{{ total|floatformat:2 }}</strong></div>
+      <a class="button button-primary button-block" href="{% url 'checkout' %}">Continue to checkout</a>
+      <a class="text-link centered" href="{% url 'product_list' %}">Continue shopping</a>
+    </aside>
+  </div>
+{% else %}
+  <div class="empty-state empty-state-large"><div class="empty-icon">□</div><h2>Your cart is empty</h2><p>Find something you'll love and it will appear here.</p><a class="button button-primary" href="{% url 'product_list' %}">Browse products</a></div>
+{% endif %}
+{% endblock %}

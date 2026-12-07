@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}My orders · Commerce Desk{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Your purchases</span><h1>Order history</h1><p>Review recent purchases and follow their progress.</p></div></div>
+<div class="panel">
+  {% if orders %}
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>Order</th><th>Date</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead><tbody>
+  {% for order in orders %}<tr><td class="table-primary">#{{ order.order_id }}</td><td>{{ order.order_date|date:"M j, Y" }}</td><td>₹{{ order.total_amount|floatformat:2 }}</td><td>{{ order.payment_status }}</td><td><span class="status-pill status-{{ order.order_status|lower }}">{{ order.order_status }}</span></td><td><a class="text-link" href="{% url 'track_order' order.order_id %}">Track →</a></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><h2>No orders yet</h2><p>Your completed orders will be listed here.</p><a class="button button-primary" href="{% url 'product_list' %}">Start shopping</a></div>{% endif %}
+</div>
+{% endblock %}
